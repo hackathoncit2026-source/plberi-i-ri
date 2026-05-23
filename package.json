@@ -1,0 +1,20 @@
+{
+  "name": "workspace",
+  "version": "0.0.0",
+  "license": "MIT",
+  "scripts": {
+    "dev": "concurrently --names \"API,WEB\" --prefix-colors \"cyan,magenta\" \"pnpm --filter @workspace/api-server dev\" \"pnpm --filter @workspace/publer-ai dev\"",
+    "dev:api": "pnpm --filter @workspace/api-server dev",
+    "dev:web": "pnpm --filter @workspace/publer-ai dev",
+    "build": "pnpm run typecheck && pnpm -r --if-present run build",
+    "db:push": "pnpm --filter @workspace/db push",
+    "typecheck:libs": "tsc --build",
+    "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --if-present run typecheck"
+  },
+  "private": true,
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prettier": "^3.8.3",
+    "typescript": "~5.9.3"
+  }
+}
